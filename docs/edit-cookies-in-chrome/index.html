@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <!-- Applies the theme the visitor picked, before the page is drawn, so it
+       doesn't flash. It's inline and not deferred for that reason. See theme.js. -->
+  <script>
+    try {
+      const saved = localStorage.getItem("color-scheme");
+      if (saved === "light" || saved === "dark") {
+        document.documentElement.classList.add(saved);
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+      }
+    } catch (e) {}
+  </script>
+  <title>Edit a cookie in Chrome - cookieZ</title>
+  <meta name="description" content="How to change a cookie's value, expiry or flags in Chrome, or make a new one, and find out straight away if Chrome won't accept it.">
+  <link rel="canonical" href="https://cookiez.uk/edit-cookies-in-chrome/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="cookieZ">
+  <meta property="og:title" content="Edit a cookie in Chrome - cookieZ">
+  <meta property="og:description" content="How to change a cookie's value, expiry or flags in Chrome, or make a new one, and find out straight away if Chrome won't accept it.">
+  <meta property="og:url" content="https://cookiez.uk/edit-cookies-in-chrome/">
+  <meta property="og:image" content="https://cookiez.uk/images/01-overview.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="800">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="32x32" href="../images/favicon-32.png">
+  <!-- The heading uses this font, so fetch it straight away. -->
+  <link rel="preload" href="../fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../style.css?v=2.3.0">
+  <script src="../theme.js?v=2.3.0" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../#features">Features</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+          <li><a href="../support/">Support</a></li>
+          <li><a href="../guides/">Guides</a></li>
+        </ul>
+      </nav>
+      <a class="wordmark" href="../" aria-label="cookieZ home">cookie<span class="key" aria-hidden="true">Z</span></a>
+      <div class="header-end">
+        <a class="pill" href="https://github.com/mwc0/cookie-manager">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="m9 8-4 4 4 4m6-8 4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Source code
+        </a>
+        <button type="button" class="theme-toggle" aria-label="Switch theme" hidden>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" fill="currentColor"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="4.2" fill="currentColor"/>
+            <g stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="12" y1="1.5" x2="12" y2="3.6"/>
+              <line x1="12" y1="20.4" x2="12" y2="22.5"/>
+              <line x1="1.5" y1="12" x2="3.6" y2="12"/>
+              <line x1="20.4" y1="12" x2="22.5" y2="12"/>
+              <line x1="4.6" y1="4.6" x2="6.1" y2="6.1"/>
+              <line x1="17.9" y1="17.9" x2="19.4" y2="19.4"/>
+              <line x1="4.6" y1="19.4" x2="6.1" y2="17.9"/>
+              <line x1="17.9" y1="6.1" x2="19.4" y2="4.6"/>
+            </g>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <div class="wrap prose">
+      <h1>Edit a cookie in Chrome</h1>
+      <p class="updated">Change a cookie's value, expiry or flags, or make a new one, and find out straight away if Chrome won't accept it.</p>
+
+      <p>Chrome has no settings page for editing cookies. DevTools can do it: press <kbd>F12</kbd>, open <strong>Application</strong>, then <strong>Cookies</strong>, and double-click a value to change it. That's fine for a quick change. For anything more, a cookie editor is easier, and it can tell you when Chrome refuses or changes what you set.</p>
+
+      <h2>With cookieZ</h2>
+      <ol>
+        <li>Open the site and click the cookieZ icon.</li>
+        <li>Click the cookie you want to change. To make a new one, click <strong>Add cookie</strong>, or press <kbd>N</kbd>.</li>
+        <li>Change any field: name, value, domain, path, expiry, Secure, HttpOnly or SameSite. For the expiry there are shortcuts for 1 hour, 1 day, 1 week and 1 year, or tick <strong>Session cookie</strong> to have it deleted when Chrome closes.</li>
+        <li>Click <strong>Save</strong>.</li>
+      </ol>
+      <p>If you change a cookie's name, domain or path, cookieZ replaces the old one rather than leaving two behind. A cookie that only belonged to one address stays that way, and a session cookie doesn't quietly become a permanent one. Saved the wrong thing? Undo works for 10 minutes.</p>
+
+      <h2>When Chrome says no</h2>
+      <p>Chrome rejects some cookies without saying why. cookieZ checks the rules before saving and tells you which one, for example:</p>
+      <ul>
+        <li>SameSite "None" only works on a Secure cookie.</li>
+        <li>A name starting with <code>__Secure-</code> or <code>__Host-</code> has rules of its own.</li>
+        <li>The name and value together can't be over 4,096 bytes.</li>
+      </ul>
+      <p>Chrome also caps how far ahead a cookie can expire, at about 400 days. Ask for 2030 and it stores a date next year without telling you. cookieZ does tell you. <a href="../cookie-not-saved/">Why Chrome won't save your cookie</a> goes through every rule.</p>
+
+      <h2>Handy for testing</h2>
+      <ul>
+        <li><strong>Duplicate</strong> starts a new cookie with the same details.</li>
+        <li>JSON values are laid out so you can read and edit them, then saved on one line again.</li>
+        <li>Encoded values and dates are shown in a form you can read.</li>
+      </ul>
+
+      <div class="actions"><a class="button" href="https://chromewebstore.google.com/detail/cookiez-cookie-editor/ceonoigjmjpfhkiokodcnhneecfhfokb?utm_source=cookiez.uk&amp;utm_content=edit-cookies-in-chrome">Add cookieZ to Chrome</a></div>
+      <p>cookieZ is free, has no ads and makes no network requests. <a href="https://github.com/mwc0/cookie-manager">Its code is public.</a></p>
+
+      <p class="aside">Guides: <a href="../clear-cookies-for-one-site/">Clear cookies for one site</a> · <a href="../clear-cookies-stay-logged-in/">Stay logged in while clearing</a> · <a href="../cookie-too-large/">Fix “Cookie Too Large”</a> · <a href="../cookie-not-saved/">Cookie not saved</a> · <a href="../block-cookies-on-one-site/">Block cookies on one site</a> · <a href="../block-third-party-cookies/">Block third-party cookies</a> · <a href="../view-cookies-in-chrome/">View cookies</a> · <a href="../export-cookies/">Export cookies from Chrome</a> · <a href="../yt-dlp-cookies/">cookies.txt for yt-dlp</a> · <a href="../cookies-before-you-accept/">Cookies set before you accept</a></p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>&copy; 2026 cookieZ</span>
+      <ul>
+        <li><a href="../privacy/">Extension privacy</a></li>
+        <li><a href="../website-privacy/">Website privacy</a></li>
+        <li><a href="../support/">Support</a></li>
+        <li><a href="../guides/">Guides</a></li>
+        <li><a href="https://github.com/mwc0/cookie-manager">Source code</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

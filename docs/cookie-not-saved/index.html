@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <!-- Applies the theme the visitor picked, before the page is drawn, so it
+       doesn't flash. It's inline and not deferred for that reason. See theme.js. -->
+  <script>
+    try {
+      const saved = localStorage.getItem("color-scheme");
+      if (saved === "light" || saved === "dark") {
+        document.documentElement.classList.add(saved);
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+      }
+    } catch (e) {}
+  </script>
+  <title>Why Chrome won't save your cookie - cookieZ</title>
+  <meta name="description" content="The rules Chrome applies to cookies, such as SameSite=None needing Secure, __Host- names and the 4 KB limit, and how to find which one yours broke.">
+  <link rel="canonical" href="https://cookiez.uk/cookie-not-saved/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="cookieZ">
+  <meta property="og:title" content="Why Chrome won't save your cookie - cookieZ">
+  <meta property="og:description" content="The rules Chrome applies to cookies, such as SameSite=None needing Secure, __Host- names and the 4 KB limit, and how to find which one yours broke.">
+  <meta property="og:url" content="https://cookiez.uk/cookie-not-saved/">
+  <meta property="og:image" content="https://cookiez.uk/images/01-overview.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="800">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="32x32" href="../images/favicon-32.png">
+  <!-- The heading uses this font, so fetch it straight away. -->
+  <link rel="preload" href="../fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../style.css?v=2.3.0">
+  <script src="../theme.js?v=2.3.0" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../#features">Features</a></li>
+          <li><a href="../privacy/">Privacy</a></li>
+          <li><a href="../support/">Support</a></li>
+          <li><a href="../guides/">Guides</a></li>
+        </ul>
+      </nav>
+      <a class="wordmark" href="../" aria-label="cookieZ home">cookie<span class="key" aria-hidden="true">Z</span></a>
+      <div class="header-end">
+        <a class="pill" href="https://github.com/mwc0/cookie-manager">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="m9 8-4 4 4 4m6-8 4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Source code
+        </a>
+        <button type="button" class="theme-toggle" aria-label="Switch theme" hidden>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" fill="currentColor"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="4.2" fill="currentColor"/>
+            <g stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="12" y1="1.5" x2="12" y2="3.6"/>
+              <line x1="12" y1="20.4" x2="12" y2="22.5"/>
+              <line x1="1.5" y1="12" x2="3.6" y2="12"/>
+              <line x1="20.4" y1="12" x2="22.5" y2="12"/>
+              <line x1="4.6" y1="4.6" x2="6.1" y2="6.1"/>
+              <line x1="17.9" y1="17.9" x2="19.4" y2="19.4"/>
+              <line x1="4.6" y1="19.4" x2="6.1" y2="17.9"/>
+              <line x1="17.9" y1="6.1" x2="19.4" y2="4.6"/>
+            </g>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <div class="wrap prose">
+      <h1>Why Chrome won't save your cookie</h1>
+      <p class="updated">The rules Chrome applies to every cookie, and how to find out which one yours broke.</p>
+
+      <p>When a site sends a cookie Chrome doesn't accept, Chrome drops it. The page doesn't get an error, the cookie just never appears. These are the usual reasons.</p>
+
+      <h2>Find the reason</h2>
+      <p>In DevTools (<kbd>F12</kbd>), open <strong>Network</strong>, reload, click the request that sets the cookie and open its <strong>Cookies</strong> tab. A cookie Chrome refused is highlighted there, and hovering over it gives the reason.</p>
+
+      <h2>The rules</h2>
+      <ul>
+        <li><strong>SameSite=None needs Secure.</strong> A cookie with <code>SameSite=None</code> and no <code>Secure</code> is rejected. Add <code>Secure</code>, or use <code>Lax</code>.</li>
+        <li><strong>Secure needs HTTPS.</strong> A page served over plain HTTP can't set a Secure cookie. Chrome makes an exception for <code>localhost</code>.</li>
+        <li><strong><code>__Secure-</code> names</strong> must be Secure and set from HTTPS.</li>
+        <li><strong><code>__Host-</code> names</strong> must be Secure, have <code>Path=/</code>, and have no <code>Domain</code>, so they belong to exactly one host.</li>
+        <li><strong>The domain has to match.</strong> <code>www.example.com</code> can set a cookie for itself or for <code>example.com</code>, but not for another site, and not for a whole ending such as <code>co.uk</code>.</li>
+        <li><strong>4 KB at most.</strong> The name and value together can't be over 4,096 bytes. Too many large cookies cause a different problem: <a href="../cookie-too-large/">“Request Header Or Cookie Too Large”</a>.</li>
+        <li><strong>Characters.</strong> A name can't contain spaces, semicolons, commas or equals signs, and a value can't contain a semicolon.</li>
+        <li><strong>An expiry in the past</strong> deletes the cookie instead of saving it.</li>
+        <li><strong>Embedded in another site?</strong> If the cookie is set from inside another site's page, such as an iframe, and third-party cookies are blocked, Chrome refuses it. Adding <code>Partitioned</code> (with <code>Secure</code>) gives that site its own separate copy, which Chrome allows.</li>
+      </ul>
+
+      <h2>Saved, but not as you asked</h2>
+      <p>Chrome caps how far ahead a cookie can expire, at about 400 days. Ask for 2030 and it stores a date next year, without an error. If your cookie runs out sooner than expected, this is usually why.</p>
+
+      <h2>Check before you ship</h2>
+      <p>cookieZ's editor checks these rules when you make or change a cookie, and tells you in plain words which one it breaks before trying to save it. If Chrome shortens the expiry, it says so. Its quick filters also pick out cookies that aren't Secure, that scripts can read, or that have SameSite None. See <a href="../edit-cookies-in-chrome/">Edit a cookie in Chrome</a>.</p>
+
+      <div class="actions"><a class="button" href="https://chromewebstore.google.com/detail/cookiez-cookie-editor/ceonoigjmjpfhkiokodcnhneecfhfokb?utm_source=cookiez.uk&amp;utm_content=cookie-not-saved">Add cookieZ to Chrome</a></div>
+      <p>cookieZ is free, has no ads and makes no network requests. <a href="https://github.com/mwc0/cookie-manager">Its code is public.</a></p>
+
+      <p class="aside">Guides: <a href="../clear-cookies-for-one-site/">Clear cookies for one site</a> · <a href="../clear-cookies-stay-logged-in/">Stay logged in while clearing</a> · <a href="../cookie-too-large/">Fix “Cookie Too Large”</a> · <a href="../block-cookies-on-one-site/">Block cookies on one site</a> · <a href="../block-third-party-cookies/">Block third-party cookies</a> · <a href="../view-cookies-in-chrome/">View cookies</a> · <a href="../edit-cookies-in-chrome/">Edit a cookie</a> · <a href="../export-cookies/">Export cookies from Chrome</a> · <a href="../yt-dlp-cookies/">cookies.txt for yt-dlp</a> · <a href="../cookies-before-you-accept/">Cookies set before you accept</a></p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>&copy; 2026 cookieZ</span>
+      <ul>
+        <li><a href="../privacy/">Extension privacy</a></li>
+        <li><a href="../website-privacy/">Website privacy</a></li>
+        <li><a href="../support/">Support</a></li>
+        <li><a href="../guides/">Guides</a></li>
+        <li><a href="https://github.com/mwc0/cookie-manager">Source code</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
