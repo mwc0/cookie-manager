@@ -24,6 +24,11 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 EXTENSION = REPO / "src"
 
+# Whether this version has a What's new line. Not every release gets one,
+# and with none, an update shows nothing. Read from small-screens.js's list.
+VERSION = json.loads((EXTENSION / "manifest.json").read_text(encoding="utf-8"))["version"]
+HAS_WHATS_NEW = f'"{VERSION}": "main_whatsNew' in (EXTENSION / "popup" / "small-screens.js").read_text(encoding="utf-8")
+
 # Throwaway browser profiles (gitignored). Deleted before each run, so every
 # test starts with no cookies and no permission granted.
 PROFILES = REPO / "tests" / ".profiles"
@@ -214,6 +219,9 @@ def open_popup(context, ext_id, site_url, grant=True):
     stub_active_tab(page, site_url)
     page.goto(popup_url(ext_id))
     page.wait_for_timeout(400)
+    # The review box pops up over the popup after a few deletes and would
+    # block the next click, so mark it answered. test_review.py sets its own.
+    page.evaluate("chrome.storage.local.set({reviewAsk: {jobs: 0, state: 'done'}})")
 
     if grant:
         grant_host_permission(page)
